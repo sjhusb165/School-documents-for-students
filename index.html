@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+<style>
+
+html,body{
+margin: 0px;
+overflow-x: hidden;
+}
+
+.bajing{
+background: linear-gradient(to bottom,
+#ffd1dc, #e6d6ff, #ceb1ff);
+height: 100vh;
+width: 100vw;
+position: absolute;
+background-attachment: fixed;
+z-index: -1;
+top: 0px;
+}
+
+.bajing2{
+z-index: 10;
+position: absolute;
+transition: all 1s;
+overflow-y: auto;
+overflow-x: hidden;
+top: 0px;
+left: 0px;
+width: 0vw;
+height: 100vh;
+}
+
+.h1one{
+color: #515151;
+margin-left: 10px;
+position: relative;
+left: 0px;
+transform: translateX(110vw);
+transition: all 1s;
+}
+
+.homegobutt{
+margin-left: 5px;
+margin-top: 10px;
+background-color: #66ccff;
+border: none;
+border-radius: 10px;
+height: 44px;
+width: 150px;
+}
+
+.homepbutt{
+color: #515151;
+font-size: 10px;
+margin-bottom: 0px;
+margin-left: 5px;
+margin-top: 150px;
+}
+
+.trhome{
+transform: translateX(110vw);
+transition: all 1s;
+}
+
+.tweh2{
+color: #515151;
+text-align: center;
+}
+
+.tweform{
+background-color: rgba(255,255,255,0.5);
+display: flex;
+flex-direction: column;
+width: 90%;
+height: auto;
+margin: auto;
+padding:15px 10px 30px 10px;
+box-shadow: 5px 8px 5px rgba(0, 0, 0, 0.15);
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.7);
+backdrop-filter: blur(15px);
+gap: 10px;
+}
+
+.tweinp1{
+border: none;
+background-color: transparent;
+border-radius: 5px;
+transition: all 0.1s;
+}
+
+.tweinp1:focus{
+outline: none;
+border:1px solid #ffb6c1;
+}
+
+.timefrombox{
+display: flex;
+gap: 10px;
+}
+
+.timefrom{
+width: 150px;
+}
+
+#twebuttjs{
+background-color: #66ccff;
+border: none;
+border-radius: 10px;
+height: 44px;
+width: 200px;
+margin-top: 5px;
+color: #ffffff;
+box-shadow: 0 4px 10px rgba(0, 150, 220, 0.25);
+margin: auto;
+}
+
+#twebuttjs:active{
+transform: scale(0.96); 
+background-color: #2299cc;
+box-shadow: 0 2px 5px rgba(0, 150, 220, 0.25);
+}
+
+.xuanze{
+background-color: transparent;
+border: none;
+border-bottom: 1px solid #ffcfd6;
+}
+
+.timefrom{
+background-color: transparent;
+border: none;
+border-bottom: 1px solid #ffcfd6;
+}
+
+#kuan{
+position: absolute;
+z-index: 999;
+bottom: 2%;
+left: 0px;
+width: 95%;
+display: flex;
+flex-direction: column-reverse;
+gap: 10px;
+pointer-events: none;
+}
+
+.txta{
+box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.2);
+background-color:rgba(255,255,255,0.4);
+border: 1px solid rgba(255, 255, 255, 0.7);
+border-radius: 0px 10px 10px 0px;
+backdrop-filter: blur(15px);
+transform: translateX(-110%);
+transition: all 0.3s ease;
+padding: 4px;
+border-left: 4px solid #febfd4;
+}
+
+#homego{
+position: absolute;
+top: 5px;
+left: 5px;
+width: 80px;
+height: 30px;
+box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.2);
+background-color:rgba(255,255,255,0.4);
+border: 1px solid rgba(255, 255, 255, 0.7);
+border-radius: 10px 10px 10px 10px;
+backdrop-filter: blur(15px);
+}
+
+#homego:active{
+transform: scale(0.95);
+}
+
+
+
+
+
+  
+
+</style>
+
+</head>
+<body>
+
+<!--背景彩色-->
+<div class="bajing">
+</div>
+
+<!--首屏home-->
+<h1 class="h1one trhome">欢迎你<br>来到电子文档
+</h1>
+
+<p class="h1one trhome">这是一个开源项目，<br>如果你喜欢可以前往浏览器搜索<br>https://github.com/sjhusb165/School-documents-for-students/tree/main<br>并点亮收藏来支持我
+</p>
+
+<div class="pbuttone trhome">
+<p class="homepbutt">我们并不会收集您的隐私信息，如果你准备好了就点击按钮开始吧！
+</p>
+<button class="homegobutt">现在 开始填写信息
+</button>
+</div>
+
+
+<!--填写区-->
+<div class="bajing bajing2">
+
+<h2 class="tweh2">留下你的信息吧！
+</h2>
+
+<button id="homego">返回主页
+</button>
+
+<form class="tweform">
+
+<span>填写你的姓名
+</span>
+<input class="tweinp1" name="xingming">
+
+<span>你在哪个班呀
+</span>
+<input type="number" class="tweinp1" name="bangji">
+
+
+<label>那么你的性别又是什么呢</label>
+<select class="xuanze" name="xingbie">
+  <option value="">请选择</option>
+  <option value="男">男性</option>
+  <option value="女">女性</option>
+</select>
+
+<span>留下你的联系方式吧
+</span>
+<input class="tweinp1" name="call">
+
+<span>你住在哪里呢
+</span>
+<input class="tweinp1" name="to">
+
+<span>君の誕生日
+</span>
+<div class="timefrombox">
+<select class="timefrom" name="mon">
+</select>
+<select class="timefrom" name="day">
+</select>
+</div>
+
+<button id="twebuttjs">提交
+</button>
+
+</form>
+</div>
+
+<!--弹窗-->
+<div id="kuan">
+
+
+</div>
+
+<script>
+
+//开屏字体滑动
+
+let liones = document.querySelectorAll(".trhome");
+
+//开屏字体滑动函丶丿一丨丿丶
+setTimeout(()=>{
+liones.forEach((is, be)=>{
+setTimeout(()=>{
+is.style.transform = "translateX(0vw)";
+if (be > 1) {
+  
+}
+}, 200 + be * 300)
+})
+},500)
+
+
+//进表单按钮
+let homegobutt = document.getElementsByClassName("homegobutt")[0];
+let bajing2 = document.getElementsByClassName("bajing2")[0];
+let suzuio = 0;
+let suzuia = 0;
+
+homegobutt.addEventListener("click",()=>{
+bajing2.style.width = "100vw";
+getoo();
+})
+
+//get导向块
+function getoo(params) {
+if (suzuio <= 2 && suzuia <= 2) {
+suzuia++;
+suzuio++;
+fetch("https://school.luo712.us.ci/",{
+method : "GET",
+headers : {"Content-Type": "application/json"}
+})
+.then(err => err.json())
+.then(d => {
+let msga = d.msga;
+let msgb = d.msgb;
+agtxta(msga,"HTTP状态码:" + msgb)
+})
+.catch(ty => {
+getoo();
+})
+}}
+
+//退表单
+let homego = document.getElementById("homego");
+homego.addEventListener("click",()=>{
+bajing2.style.width = "0vw";
+});
+
+
+//渲染月份好累呀一个个写月的
+let xuanze1 = document.getElementsByClassName("timefrom")[0];
+
+for (let i = 0; i <= 12; i++) {
+let option = document.createElement("option");
+if (i == 0) {
+option.value = "";
+option.innerText = "你在几月生日呢";
+xuanze1.appendChild(option);
+}
+else{
+option.value = i;
+option.innerText = `${i}月`;
+xuanze1.appendChild(option);
+}
+}
+//这是日的
+let xuanze2 = document.getElementsByClassName("timefrom")[1];
+
+for (let i = 0; i <= 31; i++) {
+let option = document.createElement("option");
+if (i == 0) {
+option.value = "";
+option.innerText = "你的生日在几号？";
+xuanze2.appendChild(option);
+}
+else{
+option.value = i;
+option.innerText = `${i}日`;
+xuanze2.appendChild(option);
+}}
+
+
+
+//队列弹窗
+let kuan = document.getElementById("kuan");
+
+function txta(q,w) {
+let newbox =document.createElement("div");
+newbox.innerHTML = q + w;
+kuan.appendChild(newbox);
+newbox.classList.add("txta");
+setTimeout(()=>{
+newbox.style.transform = "translateX(0)"
+},10);
+setTimeout(()=>{
+newbox.style.transform = "translateX(-110%)";
+setTimeout(()=>{
+newbox.remove();
+},400)
+},3000)
+}
+
+//备字块
+let bonta = "<b>"
+let bontb = "</b>"
+let onta = "<br><span style='color:#666; font-size:14px;'>"
+let ontb = "</span>"
+
+//字块造字厂
+function agtxta(a,b) {
+a = bonta + a + bontb;
+b = onta + b + ontb;
+txta(a,b)
+}
+
+
+
+
+//表单提交
+let form = document.getElementsByClassName("tweform")[0];
+let twebuttjs = document.getElementById("twebuttjs");
+
+form.addEventListener("submit",(e)=>{
+e.preventDefault();
+let fd = new FormData(form);
+let fo = Object.fromEntries(fd);
+
+let xingming = fo.xingming.replace(/\s/g, "");
+let bangji = fo.bangji.replace(/\s/g, "");
+let xingbie = fo.xingbie.replace(/\s/g, "");
+let call = fo.call.replace(/\s/g, "");
+let to = fo.to.replace(/\s/g, "");
+let mon = fo.mon.replace(/\s/g, "");
+let day = fo.day.replace(/\s/g, "");
+
+//别点f12看违禁呀！！！
+//仅用于审查违禁词
+let noet = /草你|妈逼|脑残|招笑|乐子|91|67|婊子|78|ccb|nao残|贱逼/i
+let txts = [xingming,bangji,to].join(" ");
+
+if (xingming == "") {
+agtxta("您还没有填入您的姓名","请检查是否输入内容");
+return;
+}
+
+if (call == "") {
+agtxta("您还没有输入您的联系方式","可以输入qq、微信、邮箱等社交媒体");
+return; 
+}
+
+if (xingbie == "" || mon == "" || day == "") {
+agtxta("您还没有选择性别或生日","请检查是否选择了性格或生日");
+return; 
+}
+
+if (noet.test(txts)) {
+agtxta("❌您输入的信息中含有违禁词","请您检查输入的文字，并去除违禁词");
+return;
+}
+
+//走网络喽
+agtxta("已经向服务器发送数据","请等待服务器返回数据")
+  
+  
+fetch("https://school.luo712.us.ci/",{
+method : "POST",
+headers:{"Content-Type": "application/json"},
+body : JSON.stringify({
+xingming : xingming,
+bangji : bangji,
+xingbie : xingbie,
+call : call,
+to : to,
+mon : mon,
+day : day
+})})
+.then(ree => ree.json())
+.then(data => {
+let msg = data.msg;
+let msgb = data.msgb;
+let error = data.error;
+agtxta(msg,msgb)
+
+if (error) {
+console.log(error);
+}
+
+
+})
+.catch(() => {
+agtxta("提交失败", "请检查网络或稍后重试");
+})
+
+
+
+  
+})
+
+
+
+
+</script>
+</body>
+</html>
