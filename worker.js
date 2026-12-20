@@ -16,7 +16,18 @@ headers : cors
 })
 };
 
-//
+if (x.method == "GET") {
+return new Response(JSON.stringify({
+msga : "服务器已成功连接",
+msgb : "200"
+}),{
+status : 200,
+headers : cors
+})
+}
+
+
+//去除除post外的
 if (x.method !== "POST") {
 return new Response(JSON.stringify({
 msg : "你没事过来看这里干什么？快回去！"
@@ -27,6 +38,9 @@ headers : cors
 }
 
 if (x.method == "POST") {
+
+
+
 
 return new Response(JSON.stringify({
 msg : "可以的"
