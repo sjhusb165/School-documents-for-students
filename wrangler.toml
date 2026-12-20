@@ -1,6 +1,6 @@
 name = "school-documents-for-students"
 main = "worker.js"
-compatibility_date = "2024-03-20"
+compatibility_date = "2024-12-01"
 
 [assets]
 directory = "./"
