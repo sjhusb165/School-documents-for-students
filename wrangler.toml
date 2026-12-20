@@ -1,12 +1,12 @@
 name = "school-documents-for-students"
 main = "worker.js"
-compatibility_date = "2024-12-01"
+compatibility_date = "2024-03-20"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "dianzi"
 database_id = "4a0ad7d9-7a53-46df-a3a1-b87817a5c9f1"
-
-[assets]
-directory = "./"
-binding = "ASSETS"
