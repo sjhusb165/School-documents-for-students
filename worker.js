@@ -66,7 +66,8 @@ headers : cors
 } catch (error) {
 return new Response(JSON.stringify({
 msg : "服务器已收到表单但因为未知原因未完成写入",
-msga : "请联系作者解决:luolog712@luo712.top"
+msga : "请联系作者解决:luolog712@luo712.top",
+error : error.message
 }),{
 status : 500,
 headers : cors
