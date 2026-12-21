@@ -25,7 +25,8 @@ headers : cors
 if (x.method == "GET") {
 return new Response(JSON.stringify({
 msga : "服务器已成功连接",
-msgb : "200"
+msgb : "200",
+cioker : "66ccff"
 }),{
 status : 200,
 headers : cors
