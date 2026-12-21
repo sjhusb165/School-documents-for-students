@@ -226,7 +226,7 @@ transform: scale(0.95);
 
 <span>你在哪个班呀
 </span>
-<input type="number" class="tweinp1" name="bangji">
+<input class="tweinp1" maxlength="7" name="bangji">
 
 
 <label>那么你的性别又是什么呢</label>
@@ -394,9 +394,20 @@ txta(a,b)
 //表单提交
 let form = document.getElementsByClassName("tweform")[0];
 let twebuttjs = document.getElementById("twebuttjs");
+let uio = 0;
+let http = null;
 
 form.addEventListener("submit",(e)=>{
 e.preventDefault();
+
+if (uio == 1) {
+return agtxta("正在提交中","正在向服务器请求中请勿重复请求")
+};
+
+if (uio >= 2) {
+return agtxta("您已完成提交","您已完成提交请勿重复提交") 
+};
+
 let fd = new FormData(form);
 let fo = Object.fromEntries(fd);
 
@@ -410,7 +421,7 @@ let day = fo.day.replace(/\s/g, "");
 
 //别点f12看违禁呀！！！
 //仅用于审查违禁词
-let noet = /草你|妈逼|脑残|招笑|乐子|91|67|婊子|78|ccb|nao残|贱逼/i
+let noet = /草你|妈逼|脑残|招笑|乐子|蒋介石|讲解石|宋美龄|诵美铃|婊子|ccb|nao残|贱逼/i
 let txts = [xingming,bangji,to].join(" ");
 
 if (xingming == "") {
@@ -435,7 +446,7 @@ return;
 
 //走网络喽
 agtxta("已经向服务器发送数据","请等待服务器返回数据")
-  
+uio = 1;
   
 fetch("https://school.luo712.us.ci/api",{
 method : "POST",
@@ -449,21 +460,28 @@ to : to,
 mon : mon,
 day : day
 })})
-.then(ree => ree.json())
+.then(ree => {
+http = ree.status;
+return ree.json();
+})
 .then(data => {
 let msg = data.msg;
 let msgb = data.msgb;
 let error = data.error;
-agtxta(msg,msgb)
+agtxta(msg,msgb);
 
 if (error) {
 console.log(error);
+uio = 0;
+return;
 }
 
+uio = 2;
 
 })
 .catch(() => {
 agtxta("提交失败", "请检查网络或稍后重试");
+uio = 0;
 })
 
 
