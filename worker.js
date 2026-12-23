@@ -23,6 +23,11 @@ headers : cors
 };
 
 if (x.method == "GET") {
+//看是不是66ccff  
+let uro = new URL(x.url);
+let ccff = uro.searchParams.get("xxop");
+
+if (ccff == "66ccff") {
 return new Response(JSON.stringify({
 msga : "服务器已成功连接",
 msgb : "200",
@@ -30,6 +35,26 @@ cioker : "66ccff"
 }),{
 status : 200,
 headers : cors
+})  
+}  
+  
+let sui = Math.floor(Math.random()*5)+1;
+let obl = {
+1 : "https://www.yuanshen.com/#/",
+2 : "https://space.bilibili.com/36081646?spm_id_from=333.337.0.0",
+3 : "https://endfield.hypergryph.com/wllp/USyzqXF3ZiTWNXwc?sub_channel=840&hg_media=custom_bingbrand&hg_link_code=Tgy4L2hw",
+4 : "https://school.luo712.us.ci/",
+5 : "https://space.bilibili.com/3493277644884043"
+};
+sui = obl[sui];
+
+return new Response(null,{
+status : 302,
+
+headers:{
+"Location" : sui,
+...cors
+}
 })
 }
 
