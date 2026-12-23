@@ -287,8 +287,10 @@ if (be > 1) {
 //进表单按钮
 let homegobutt = document.getElementsByClassName("homegobutt")[0];
 let bajing2 = document.getElementsByClassName("bajing2")[0];
-let suzuio = 0;
-let suzuia = 0;
+let cioker = null;
+//防连发
+let hty = 0;
+let hti = 0;
 
 homegobutt.addEventListener("click",()=>{
 bajing2.style.width = "100vw";
@@ -297,9 +299,10 @@ getoo();
 
 //get导向块
 function getoo(params) {
-if (suzuio <= 2 && suzuia <= 2) {
-suzuia++;
-suzuio++;
+if(hty !== 0){
+return;
+}
+if (hti <= 3) {
 fetch("https://school.luo712.us.ci/api",{
 method : "GET",
 headers : {"Content-Type": "application/json"}
@@ -308,9 +311,18 @@ headers : {"Content-Type": "application/json"}
 .then(d => {
 let msga = d.msga;
 let msgb = d.msgb;
+let lk = d.cioker;
+hty = 1;
+cioker = lk;
 agtxta(msga,"HTTP状态码:" + msgb)
 })
 .catch(ty => {
+hti++;
+
+if (hti == 1) {
+agtxta("温馨提示:您的网络环境可能存在异常","您的网络环境可能并不稳定所以需要多次连接")  
+}
+
 getoo();
 })
 }}
@@ -483,11 +495,9 @@ uio = 2;
 agtxta("提交失败", "请检查网络或稍后重试");
 uio = 0;
 })
-
-
-
-  
 })
+
+
 
 
 
