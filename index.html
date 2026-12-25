@@ -179,9 +179,41 @@ backdrop-filter: blur(15px);
 transform: scale(0.95);
 }
 
+footer {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 95%;
+text-align: center;
+padding: 5px;
+color: #666;
+z-index: 5;
+font-size: 10px;
+}
 
+#timebox{
+position: absolute;
+z-index: 2;
+margin: 5px;
+right: 0px;
+top: 0px;
+width: 50%;
+height: 20%;
+overflow-x: hidden;
+}
 
-
+#timecc{
+position: absolute;
+z-index: 2;
+margin: 3px 0px 0px 0px;
+right: 0px;
+top: 0px;
+color: #515151;
+font-size: 15px;
+text-align: right;
+transition: all 1s;
+transform: translateX(160vw);
+}
 
   
 
@@ -207,6 +239,12 @@ transform: scale(0.95);
 <button class="homegobutt">现在 开始填写信息
 </button>
 </div>
+
+<div id="timebox">
+<p id="timecc">正在校准当前时间中<br>校准失败并不影响使用
+</p>
+</div>
+
 
 
 <!--填写区-->
@@ -261,24 +299,30 @@ transform: scale(0.95);
 
 <!--弹窗-->
 <div id="kuan">
-
-
 </div>
+
+
+<footer>bug反馈luolog712@luo712.top
+</footer>
+
+
+
+
 
 <script>
 
 //开屏字体滑动
 
 let liones = document.querySelectorAll(".trhome");
+let timecc = document.getElementById("timecc");
 
 //开屏字体滑动函丶丿一丨丿丶
+
+
 setTimeout(()=>{
 liones.forEach((is, be)=>{
 setTimeout(()=>{
 is.style.transform = "translateX(0vw)";
-if (be > 1) {
-  
-}
 }, 200 + be * 300)
 })
 },500)
@@ -297,13 +341,54 @@ bajing2.style.width = "100vw";
 getoo();
 })
 
+//当前时间校时
+let tieo = 0;
+let utep = 0;
+
+fetch("https://utcnow.io/now")
+.then(res => res.json())
+.then(da => {
+let tims = new Date(da.unix_ms + 8*60*60*1000);
+let tinian = tims.getFullYear();
+let timon = tims.getMonth()+1;
+let tiday = tims.getDate();
+let tih = tims.getHours();
+let timin = tims.getMinutes();
+let tis = tims.getSeconds();
+let cckl = da.unix_ms + 8*60*60*1000;
+
+timecc.innerText = `${tinian}年${timon}月${tiday}日\n${tih}时${timin}分${tis}秒 `
+
+//时间循环
+setInterval(()=>{
+tieo+=1000;
+let pottl = new Date(cckl + tieo);
+
+tinian = pottl.getFullYear();
+timon = pottl.getMonth() + 1;
+tiday = pottl.getDate();
+tih = pottl.getHours();
+timin = pottl.getMinutes();
+tis = pottl.getSeconds();
+timecc.innerText = `${tinian}年${timon}月${tiday}日\n${tih}时${timin}分${tis}秒 `
+timecc.style.transform = "translateX(0)";
+},1000)
+})
+.catch(er => {
+timecc.innerText = er + "校准失败\n校准失败并不影响使用";
+utep++;
+})
+
+
+
+
 //get导向块
 function getoo(params) {
 if(hty !== 0){
 return;
 }
 if (hti <= 3) {
-fetch("https://school.luo712.us.ci/api",{
+fetch("https://school.luo712.us.ci/api?xxop=66ccff",{
 method : "GET",
 headers : {"Content-Type": "application/json"}
 })
@@ -408,6 +493,7 @@ let form = document.getElementsByClassName("tweform")[0];
 let twebuttjs = document.getElementById("twebuttjs");
 let uio = 0;
 let http = null;
+let is30m = [4,6,9,11];
 
 form.addEventListener("submit",(e)=>{
 e.preventDefault();
@@ -441,6 +527,11 @@ agtxta("您还没有填入您的姓名","请检查是否输入内容");
 return;
 }
 
+if (!isNaN(Number(xingming))) {
+agtxta("姓名栏可能输入错误","姓名一栏可能有数字存在，请检查后重试");
+return;
+}
+
 if (call == "") {
 agtxta("您还没有输入您的联系方式","可以输入qq、微信、邮箱等社交媒体");
 return; 
@@ -449,6 +540,18 @@ return;
 if (xingbie == "" || mon == "" || day == "") {
 agtxta("您还没有选择性别或生日","请检查是否选择了性格或生日");
 return; 
+}
+
+if (mon == 2 && day >= 30) {
+agtxta("您输入的生日有误","别玩了呀2月份哪来的30号和31号o(´^｀)o");
+return;
+}
+
+if (is30m.includes(Number(mon))) {
+if (day >= 31) {
+agtxta("您输入的生日可能存在错误","部分月份中并没有31日，请检查后修改(◦`~´◦)");
+return;
+}
 }
 
 if (noet.test(txts)) {
